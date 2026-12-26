@@ -1,0 +1,10 @@
+{
+  "name": "AppreyLearn",
+  "short_name": "AppreyLearn",
+  "description": "Practical learning for TVET and engineering.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#081522",
+  "theme_color": "#0b1c2b",
+  "icons": []
+}
