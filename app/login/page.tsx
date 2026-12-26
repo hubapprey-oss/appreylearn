@@ -1,11 +1,11 @@
 "use client";
 import { FormEvent, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 export default function LoginPage(){
- const params=useSearchParams(),router=useRouter();const [mode,setMode]=useState(params.get("mode")==="signup"?"signup":"signin");const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [fullName,setFullName]=useState("");const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
+ const router=useRouter();const [mode,setMode]=useState("signin"); useEffect(()=>{if(new URLSearchParams(window.location.search).get("mode")==="signup")setMode("signup");},[]);const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [fullName,setFullName]=useState("");const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
  async function submit(e:FormEvent){e.preventDefault();if(!supabase){setMessage("Authentication is not configured. Please contact the platform administrator.");return;}setBusy(true);setMessage("");
   if(mode==="signup"){const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});if(error)setMessage(error.message);else if(data.session)router.push("/");else setMessage("Account created. Check your email to confirm your account, then sign in.");}
   else{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)setMessage(error.message);else router.push("/");}setBusy(false);
