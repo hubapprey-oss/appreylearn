@@ -1,7 +1,7 @@
 {
   "name": "AppreyLearn",
   "short_name": "AppreyLearn",
-  "description": "Practical learning for TVET and engineering.",
+  "description": "Knowledge for Everyone. Skills for the Future. Accessible courses and practical learning for multiple education pathways.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#081522",
