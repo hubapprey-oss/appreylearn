@@ -1,0 +1,14 @@
+"use client";
+import { FormEvent, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { supabase } from "@/lib/supabase";
+
+export default function LoginPage(){
+ const params=useSearchParams(),router=useRouter();const [mode,setMode]=useState(params.get("mode")==="signup"?"signup":"signin");const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [fullName,setFullName]=useState("");const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
+ async function submit(e:FormEvent){e.preventDefault();if(!supabase){setMessage("Authentication is not configured. Please contact the platform administrator.");return;}setBusy(true);setMessage("");
+  if(mode==="signup"){const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:fullName}}});if(error)setMessage(error.message);else if(data.session)router.push("/");else setMessage("Account created. Check your email to confirm your account, then sign in.");}
+  else{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)setMessage(error.message);else router.push("/");}setBusy(false);
+ }
+ return <main className="auth-wrap"><section className="auth-card"><Link href="/" className="brand" style={{textDecoration:"none",color:"inherit"}}><span className="brandmark">A</span>AppreyLearn</Link><h1>{mode==="signup"?"Create your learner account":"Welcome back"}</h1><p className="muted">Access structured courses, lessons and practical study resources.</p><form onSubmit={submit}>{mode==="signup"&&<div className="field"><label>Full name</label><input required value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Your full name"/></div>}<div className="field"><label>Email address</label><input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></div><div className="field"><label>Password</label><input required minLength={8} type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></div><button className="btn primary" disabled={busy} style={{width:"100%",marginTop:10}}>{busy?"Please wait…":mode==="signup"?"Create account":"Sign in"}</button></form>{message&&<div className="notice">{message}</div>}<p className="muted" style={{marginTop:22,fontSize:13}}>{mode==="signup"?"Already registered?":"New to AppreyLearn?"} <button onClick={()=>{setMode(mode==="signup"?"signin":"signup");setMessage("");}} style={{background:"none",border:0,color:"var(--teal)",fontWeight:800}}>{mode==="signup"?"Sign in":"Create an account"}</button></p><Link href="/" className="muted" style={{fontSize:13}}>← Back to courses</Link></section></main>;
+}
